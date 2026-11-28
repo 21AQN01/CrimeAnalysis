@@ -1,0 +1,8 @@
+pandas
+plotnine
+geopandas
+plotly
+folium
+cartopy
+matplotlib
+math
