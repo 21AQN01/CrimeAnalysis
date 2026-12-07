@@ -1,16 +1,15 @@
-# Start from a base image with Python already installed
+# Start from a base image with Python installed
 FROM python:3.11-slim
 
-# Create and switch to a working directory inside the image
+# Create and switch to working directory
 WORKDIR /app
 
-# Copy your dependency list first (this lets Docker cache this layer
-# so rebuilds are faster when only your code changes, not your dependencies)
+# Copy requirements and install libraries
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Now copy the rest of your project code
+# Copy the rest of the project files
 COPY . .
 
-# What runs when a container starts from this image
-CMD ["python", "math.py"]
+# Run preprocessing by default
+CMD ["python", "models/preprocessing.py"]
