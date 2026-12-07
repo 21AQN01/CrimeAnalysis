@@ -1,8 +1,4 @@
-pandas
-plotnine
-geopandas
-plotly
-folium
-cartopy
-matplotlib
-scikit-learn
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.1.2

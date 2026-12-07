@@ -38,10 +38,10 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 # fill missing values with median
 X_train = X_train.fillna(X_train.median())
-X_test = X_train.fillna(X_train.median())
+X_test = X_test.fillna(X_train.median())
 
 X_train.to_csv("data\\X_train.csv", index=False)
-y_train.to_csv("data\\y_train.csv", index=False)
+X_test.to_csv("data\\X_test.csv", index=False)
 
 y_train.to_csv("data\\y_train.csv", index=False)
 y_test.to_csv("data\\y_test.csv", index=False)
