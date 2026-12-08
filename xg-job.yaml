@@ -1,0 +1,23 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: data-preb-job
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    spec:
+      containers:
+      - name: python
+        image: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
+        command: ["python", "models/xgboost_model.py"]
+        volumeMounts:
+        - name: project-storage
+          mountPath: /data
+      volumes:
+      - name: project-storage
+        persistentVolumeClaim:
+          claimName: crime-data-pvc
+      restartPolicy: Never
+  backoffLimit: 3
