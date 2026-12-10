@@ -11,7 +11,7 @@ spec:
       containers:
       - name: python
         image: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
-        command: ["python", "models/linear_reg.py"]
+        command: ["python", "models/linear_reg_model.py"]
         volumeMounts:
         - name: project-storage
           mountPath: /data

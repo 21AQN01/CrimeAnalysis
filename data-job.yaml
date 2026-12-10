@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: data-preb-job
+  name: data-prep-job
 spec:
   completions: 1
   parallelism: 1
@@ -11,7 +11,7 @@ spec:
       containers:
       - name: python
         image: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
-        command: ["python", "models/data_preb.py"]
+        command: ["python", "models/data_prep.py"]
         volumeMounts:
         - name: project-storage
           mountPath: /data
