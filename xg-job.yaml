@@ -18,6 +18,6 @@ spec:
       volumes:
       - name: project-storage
         persistentVolumeClaim:
-          claimName: crime-data-pvc
+          claimName: anznm-pvc
       restartPolicy: Never
   backoffLimit: 3
