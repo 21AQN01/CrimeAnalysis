@@ -12,4 +12,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Run preprocessing by default
-CMD ["python", "models/preprocessing.py"]
+CMD ["python", "models/data_prep.py"]

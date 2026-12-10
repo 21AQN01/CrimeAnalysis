@@ -4,7 +4,7 @@ import re
 from sklearn.model_selection import train_test_split
 
 # open communities.names to grab attributes from file
-with open("/data/communities.names", "r") as f:
+with open("data/communities.names", "r") as f:
     col = f.read()
 
 # grab the names via regex
@@ -12,7 +12,7 @@ col_names = re.findall(r"@attribute\s+(\S+)\s+", col, flags=re.IGNORECASE)
 
 # import the main data file and insert the names as headers
 df = pd.read_csv(
-    "/data/communities.data",
+    "data/communities.data",
     header=None,
     names=col_names,
     na_values=['?'],
