@@ -18,6 +18,6 @@ spec:
       volumes:
       - name: project-storage
         persistentVolumeClaim:
-          claimName: anznm-pvc
+          claimName: anznm-pv
       restartPolicy: Never
   backoffLimit: 3
