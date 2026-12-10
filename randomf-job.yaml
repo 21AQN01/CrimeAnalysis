@@ -12,6 +12,13 @@ spec:
       - name: python
         image: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
         command: ["python", "models/random_for_model.py"]
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "2Gi"
+          limits:
+            cpu: "1"
+            memory: "4Gi"
         volumeMounts:
         - name: project-storage
           mountPath: /data
