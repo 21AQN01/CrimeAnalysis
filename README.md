@@ -1,7 +1,56 @@
-Predicting violent crime rates using socioeconomic and demographic factor by Anh Nguyen
+# Deploying Machine Learning Models on Nautilus for Violent Crime Rate Prediction
 
-For my project, I plan to reuse my 7040 Big Data Visualization final project. For this project, I explored the relationship between violent crime rates, poverty,and community age composition using the Communities and Crime dataset from the UCI Machine Learning Repository. For data preprocessing I will first clean my data by handling NAs, feature selection, and prepare data for model training. I will then split the data into 70/30 into training/testing sets. I will use Kubernetes on Nautilus. Since the dataset is relatively small, I will use CPU resources and 5G of memory. 
+### By: Anh Nguyen
 
-The main problem I’m addressing is seeing whether socioeconomic factors and community age can help predict violent crime rates across communities. This matters because it adds context to public safety research. Some specific goals may include looking at community characteristics and seeing which are most strongly associated with violent crime, then using it to train the model. For this project, I think I will probably use something similar to what I did in data viz, where I will use linear regression as the baseline model, then random forest, to see which potentially more complex relationships exist between predictors and the violent crime rates. For performance, I will use R^2, root mean square error or RMSE, and mean absolute error or MAE to see which has the highest feature importance to see the strongest predictors. 
+## Project Overview:
 
-For this project, I expect to be able to gain a better understanding on how socioeconomic and demographic factors relate to violent crime. I think one challenge that I might encounter is possibly random forest importance showing that no factors are strong predictors of violent crime, which could make it hard to achieve high model performance and possibly difficulties in data processing and model training on Kubernetes.
+For my project, I plan to reuse my 7040 Big Data Visualization final project. For this project, I explored the relationship between violent crime rates, poverty,and community age composition using the Communities and Crime dataset from the UCI Machine Learning Repository. The main goal of this project is to see whether socioeconomic and demographic factors can predict violent crime rates across communities. This matters because it adds context to public safety research. I will use linear regression as the baseline model, then random forest, and XGBoost to see which potentially more complex relationships exist between predictors and the violent crime rates. For performance, I will use R^2, RMSE, and MAE to see which has the highest feature importance to see the strongest predictors. On the cloud side, I will use Docker to containerize the project then deploy it on Nautilus cloud using Kubernetes jobs. Then I will create the workflow for each model to run as separate jobs for data preparation and model training. Specifically, a PVC will be used to store the datasets and make them accessible for jobs. 
+
+## Project Structure:
+
+```text
+CrimeAnalysis/
+│
+├── data/
+│   ├── communities.data
+│   └── communities.names
+│
+├── models/
+│   ├── data_prep.py
+│   ├── linear_reg_model.py
+│   ├── random_for_model.py
+│   └── xgboost_model.py
+│
+├── data-job.yaml
+├── linear-job.yaml
+├── randomf-job.yaml
+├── xg-job.yaml
+│
+├── Dockerfile
+├── .dockerignore
+├── .gitlab-ci.yml
+├── requirements.txt
+├── README.md
+├── SETUP.md
+└── CLOUDSETUP.md
+```
+
+
+## Project Configuration
+
+** This project requires Python 3.11 and all the required lirbaries inside requirements.txt **
+
+### Main Files
+
+- `data_prep.py`: Data preparation, data cleaning.
+- `linear_reg_model.py`: Trains/evaluate data using linear regression.
+- `random_for_model.py`: Trains/evaluate data using random forest.
+- `xgboost_model.py`: Trains/evaluate data using XGBoost.
+
+### How to Run this Program (Wihtout Cloud):
+
+1. Clone the repo: git clone https://github.com/21AQN01/CrimeAnalysis
+
+2. Make sure all required libaries are installed using: pip install -r requirements.txt
+
+3. Run the scripts in the following order: data_prep.py, linear_reg_model.py, random_for_model.py, xgboost_model.py.
