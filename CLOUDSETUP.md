@@ -25,6 +25,27 @@
     2. Push latest project changes to Gitlab to trigger CI/CD pipeline
     3. On Gitlab, open Build > Pipelines section and make sure Docker image has been uploaded and have the Passed.
     4. Open Deploy > Container Registry section and verify that the Docker iamge has been uploaded.
-    5. Docker image used: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
+    5. Docker image used under: gitlab-registry.nrp-nautilus.io/anznm/crimeanalysis:latest
+
+5. Get to Nautilus Cluster
+    1. Open terminal with kubectl
+    2. Check access using: kubectl get nodes under namespace: gp-egine-mizzou-dsa-cloud
+
+6. PerisistenVolumeClaim Access
+    1. Check PVC status using: kubectl get pvc -n gp-engine-mizzou-dsa-cloud
+    3. If not create PVC using: kubectl apply -f pvc.yaml -n [pvc-name] (<u>change to your pvc-name inside pvc.yaml as well!</u>) then verify using: kubectl get pvc -n [pvc-name].
+    4. Update all the other YAML file's name in data-job.yaml, linear-job.yaml, randomf-job.yaml, and xg-job.yaml, using your pv-name under persistentVolumeClaim: claimName: [pvc-name]
+
+7. Run Kubernetes Jobs and Review Outputs
+    1. Run data preparation file first using: kubectl apply -f data-job.yaml -n gp-engine-mizzou-dsa-cloud
+    2. Run linear regression model second using: kubectl apply -f linear-job.yaml -n gp-engine-mizzou-dsa-cloud
+    3. Run random forest model third using: kubectl apply -f randomf-job.yaml -n gp-engine-mizzou-dsa-cloud
+    4. Run XGBoost model fourth using: kubectl apply -f xg-job.yaml -n gp-engine-mizzou-dsa-cloud.
+    5. Monitor the jobs using: kubectl get jobs -n gp-engine-mizzou-dsa-cloud
+    6. Monitor the pods using: kubectl get pods -n gp-engine-mizzou-dsa-cloud
+    7. To review outputs use: kubectl logs [pod-name] -n gp-engine-mizzou-dsa-cloud.
+
+
+
 
     
