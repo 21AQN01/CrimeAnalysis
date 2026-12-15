@@ -37,16 +37,16 @@ CrimeAnalysis/
 
 ## Project Configuration
 
-**This project requires Python 3.11 and all the required lirbaries inside requirements.txt**
+**This project requires Python 3.11 and all the required libaries inside requirements.txt**
 
 ### Main Files
 
-- `data_prep.py`: Data preparation, data cleaning.
+- `data_prep.py`: Data preprocessing, data cleaning.
 - `linear_reg_model.py`: Trains/evaluate data using linear regression.
 - `random_for_model.py`: Trains/evaluate data using random forest.
 - `xgboost_model.py`: Trains/evaluate data using XGBoost.
 
-### How to Run this Program (Wihtout Cloud):
+### How to Run this Program (Without Cloud):
 
 1. Clone the repo: git clone https://github.com/21AQN01/CrimeAnalysis
 2. Make sure all required libaries are installed using: pip install -r requirements.txt
