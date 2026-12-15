@@ -29,7 +29,7 @@ List each tool you used and how you worked with it. Add rows as needed.
 | --------------------------------- | -------------- | --------------------------------------------- |
 | *e.g., ChatGPT, Claude, Gemini* | *e.g., chat* | *e.g., debugging, concept explanation*      |
 | ChatGPT                           | chat           | Debugging yaml files errors                   |
-| ChatGPT                           | chat           | Create project structure in README.md         |
+| ChatGPT                           | chat           | Help create project structure tree in README.md         |
 | ChatGPT                           | chat           | Create outline headers/structure for md files |
 
 **Workflow type** examples: **chat** (conversational assistant), **agentic/co-work** (e.g., Claude Code, Codex, Cowork, or other tools that read or edit your files and run tasks), **IDE assistant** (Copilot-style autocomplete or inline edits), **writing/grammar tool**, **AI-enhanced search** (AI Overviews, Perplexity), **other**.
@@ -45,7 +45,7 @@ Write **2-3 short paragraphs** (about 150-300 words total) in your own words. Do
 3. **What you learned.** How did AI help or hinder your understanding of the material? Would you use it differently next time?
 
 ```
-I used AI to debug some errors that was happening when outputting jobs. Some of the errors include wrong pvc name, errors that was related to python files that I missed. I verified the information with online posts with similar issues and using labs/exercises codes. I also used it to create the nice project structure(the structure of folders) so that I can copy into README for a better visual of the project structure. Lastly, I used ChatGPT to create headers and outline what a SETUP.md and CLOUDSETUP.md should look like. I learned that chat helped me clearly explain the errors and suggestions on what I should do to correct it. It was an error where I didn't really know the root of the problem were because the error logs were a bit confusing to understand. Also, it taught me to to properly used markdowns since I don't have much experience with it. I was able to learn a lot of markdown codes. Next time, I would use fancier markdown codes to make the md files look a bit more polish.
+I used AI to debug some errors that was happening when outputting jobs. Some of the errors include wrong pvc name, errors that was related to python files that I missed. I verified the information with online posts with similar issues and using labs/exercises codes. I also used it to create the nice project structure tree so that I can reference into README for a better visual of the project structure. Lastly, I used ChatGPT to create headers and outline what a SETUP.md and CLOUDSETUP.md should look like. I learned that chat helped me clearly explain the errors and suggestions on what I should do to correct it. It was an error where I didn't really know the root of the problem were because the error logs were a bit confusing to understand. Also, it taught me to to properly used markdowns since I don't have much experience with it. I was able to learn a lot of markdown codes. Next time, I would use fancier markdown codes to make the md files look a bit more polish.
 ```
 
 ---
